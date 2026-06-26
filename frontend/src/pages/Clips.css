@@ -1,0 +1,109 @@
+.clips {
+  padding-top: 1rem;
+}
+
+.clips-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.clips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.clip-card {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.clip-card:hover {
+  border-color: var(--color-primary);
+}
+
+.clip-thumbnail {
+  height: 180px;
+  background: linear-gradient(135deg, var(--color-bg-surface) 0%, var(--color-bg-base) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+  position: relative;
+}
+
+.clip-duration {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  align-self: flex-start;
+}
+
+.clip-status {
+  align-self: flex-end;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-ready {
+  background: #1b4332;
+  color: #52b788;
+}
+
+.status-processing {
+  background: #3a2a1a;
+  color: #e9c46a;
+}
+
+.status-failed {
+  background: #3a1a1a;
+  color: var(--color-error);
+}
+
+.clip-info {
+  padding: 1rem;
+}
+
+.clip-info h4 {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  color: var(--color-text-high);
+}
+
+.clip-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--color-text-low);
+}
+
+.clip-platform {
+  text-transform: capitalize;
+}
+
+.clip-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0 1rem 1rem;
+}
+
+.btn-small {
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-med);
+}
+
+.btn-small:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-text-high);
+}

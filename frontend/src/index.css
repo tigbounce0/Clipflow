@@ -1,0 +1,98 @@
+:root {
+  /* Design System Colors */
+  --color-bg-base: #121212;
+  --color-bg-surface: #1E1E1E;
+  --color-primary: #BB86FC;
+  --color-secondary: #03DAC6;
+  --color-error: #CF6679;
+  --color-text-high: #FFFFFF;
+  --color-text-med: #B0B0B0;
+  --color-text-low: #757575;
+  --color-border: #333333;
+
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: var(--color-text-high);
+  background-color: var(--color-bg-base);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--color-secondary);
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-high);
+  cursor: pointer;
+  transition: border-color 0.25s, background-color 0.25s;
+}
+button:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-bg-base);
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 1.8em;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.25em;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Typography helpers */
+.text-body { font-size: 16px; color: var(--color-text-med); }
+.text-small { font-size: 14px; color: var(--color-text-low); }
