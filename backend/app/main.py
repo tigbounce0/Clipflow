@@ -4,8 +4,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.routers import upload, clips, stats, platforms, processing, auth, subscription
 
 app = FastAPI(
-    title="ClipFlow API",
-    description="AI-powered clipping backend for ClipFlow",
+    title="Cliplynne API",
+    description="AI-powered clipping backend for Cliplynne",
     version="0.2.0",
 )
 
@@ -28,4 +28,4 @@ app.include_router(subscription.router, prefix="/api", tags=["subscription"])
 
 @app.get("/api/health")
 async def health():
-    return {"status": "ok", "service": "clipflow-api", "version": "0.2.0"}
+    return {"status": "ok", "service": "cliplynne-api", "version": "0.2.0"}

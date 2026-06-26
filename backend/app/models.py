@@ -1,5 +1,5 @@
 """
-SQLAlchemy models for ClipFlow.
+SQLAlchemy models for Cliplynne.
 """
 import uuid
 from datetime import datetime, timezone

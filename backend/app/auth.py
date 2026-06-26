@@ -14,7 +14,7 @@ from app.database import get_db
 from app.models import User
 
 # Secret key for JWT signing (in production, use env var)
-SECRET_KEY = "clipflow-dev-secret-key-change-in-production"
+SECRET_KEY = "cliplynne-dev-secret-key-change-in-production"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24 * 7  # 7 days
 

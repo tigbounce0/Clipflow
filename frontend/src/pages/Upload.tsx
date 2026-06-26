@@ -78,7 +78,7 @@ export default function Upload() {
 
   return (
     <div className="upload container">
-      <h2>Add Content to ClipFlow</h2>
+      <h2>Add Content to Cliplynne</h2>
       <p className="upload-subtitle">
         Upload a recorded stream or paste a live stream URL to import.
       </p>

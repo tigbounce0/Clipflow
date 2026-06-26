@@ -8,7 +8,7 @@ export default function Home() {
         <div className="container">
           <h1>Turn live streams into viral clips — automatically.</h1>
           <p className="hero-subtitle">
-            ClipFlow uses AI to find the best moments from your TikTok, Instagram, and Facebook live streams
+            Cliplynne uses AI to find the best moments from your TikTok, Instagram, and Facebook live streams
             and generates platform-ready short clips. No editing required.
           </p>
           <div className="hero-actions">

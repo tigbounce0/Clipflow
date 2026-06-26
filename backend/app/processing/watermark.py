@@ -1,13 +1,13 @@
 """
 Watermark overlay for free-tier exports.
-Uses FFmpeg to overlay a ClipFlow watermark on exported clips.
+Uses FFmpeg to overlay a Cliplynne watermark on exported clips.
 """
 import subprocess
 import os
 from pathlib import Path
 
 
-def apply_watermark(input_path: str, output_path: str, text: str = "ClipFlow") -> str:
+def apply_watermark(input_path: str, output_path: str, text: str = "Cliplynne") -> str:
     """
     Add a watermark overlay to a video using FFmpeg drawtext filter.
 

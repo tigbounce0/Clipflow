@@ -118,7 +118,7 @@ async def create_checkout_session(
             line_items=[{
                 "price_data": {
                     "currency": "usd",
-                    "product_data": {"name": f"ClipFlow {PLANS[plan]['name']}"},
+                    "product_data": {"name": f"Cliplynne {PLANS[plan]['name']}"},
                     "unit_amount": int(PLANS[plan]["price_monthly_usd"] * 100),
                     "recurring": {"interval": "month"},
                 },

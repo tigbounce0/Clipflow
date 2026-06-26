@@ -1,11 +1,11 @@
-# ClipFlow
+# Cliplynne
 
 An AI-powered editing app that automatically extracts the best moments from TikTok, Instagram, and Facebook live streams and turns them into polished, platform-ready short clips.
 
 ## Architecture
 
 ```
-clipflow/
+cliplynne/
 ├── frontend/       # Vite + React (TypeScript)
 ├── backend/        # Python FastAPI
 ├── shared/         # Shared types/schemas

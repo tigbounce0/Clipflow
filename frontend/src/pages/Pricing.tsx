@@ -92,7 +92,7 @@ export default function Pricing() {
       </div>
 
       <p className="watermark-note">
-        Free tier exports include a ClipFlow watermark. Upgrade to remove it.
+        Free tier exports include a Cliplynne watermark. Upgrade to remove it.
       </p>
     </div>
   )

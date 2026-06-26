@@ -20,7 +20,7 @@ export default function Layout() {
         <div className="container header-inner">
           <Link to="/" className="logo">
             <span className="logo-icon">✦</span>
-            <span className="logo-text">ClipFlow</span>
+            <span className="logo-text">Cliplynne</span>
           </Link>
           <nav className="nav">
             {navItems.map((item) => (
@@ -51,7 +51,7 @@ export default function Layout() {
       </main>
       <footer className="footer">
         <div className="container">
-          <p>&copy; {new Date().getFullYear()} ClipFlow. AI-powered clipping for creators.</p>
+          <p>&copy; {new Date().getFullYear()} Cliplynne. AI-powered clipping for creators.</p>
         </div>
       </footer>
     </div>

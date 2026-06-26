@@ -31,7 +31,7 @@ export default function Login() {
         <div className="auth-header">
           <span className="auth-logo">✦</span>
           <h2>Welcome back</h2>
-          <p>Sign in to your ClipFlow account</p>
+          <p>Sign in to your Cliplynne account</p>
         </div>
 
         <form onSubmit={handleSubmit} className="auth-form">
