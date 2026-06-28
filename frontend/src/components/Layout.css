@@ -22,15 +22,13 @@
 .logo {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--color-text-high);
   text-decoration: none;
 }
 
-.logo-icon {
-  font-size: 1.6rem;
+.logo-img {
+  height: 36px;
+  width: auto;
+  display: block;
 }
 
 .nav {
