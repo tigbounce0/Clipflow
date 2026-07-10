@@ -2,11 +2,22 @@ import { useState, useEffect } from 'react'
 import api from '../api'
 import './Upload.css'
 
+const CHUNK_SIZE = 5 * 1024 * 1024  // 5MB
+const CHUNKED_THRESHOLD = 20 * 1024 * 1024  // 20MB
+
 interface Platform {
   name: string
   slug: string
   status: string
   description: string
+}
+
+interface ChunkUploadState {
+  uploadId: string
+  totalChunks: number
+  completedChunks: number
+  filename: string
+  platform: string
 }
 
 export default function Upload() {
@@ -18,6 +29,10 @@ export default function Upload() {
   const [importUrl, setImportUrl] = useState('')
   const [importing, setImporting] = useState(false)
   const [activeTab, setActiveTab] = useState<'upload' | 'import'>('upload')
+
+  // Chunked upload state
+  const [chunkState, setChunkState] = useState<ChunkUploadState | null>(null)
+  const [progressPercent, setProgressPercent] = useState(0)
 
   useEffect(() => {
     api.get('/api/platforms')
@@ -31,6 +46,57 @@ export default function Upload() {
       })
   }, [])
 
+  const uploadChunked = async (uploadFile: File, platform: string) => {
+    const totalChunks = Math.ceil(uploadFile.size / CHUNK_SIZE)
+
+    // Step 1: Initialize
+    setMessage('🔄 Initializing chunked upload...')
+    const initRes = await api.post('/api/upload/init', {
+      filename: uploadFile.name,
+      file_size: uploadFile.size,
+      total_chunks: totalChunks,
+      platform: platform,
+    })
+
+    const { upload_id } = initRes.data
+    setChunkState({
+      uploadId: upload_id,
+      totalChunks,
+      completedChunks: 0,
+      filename: uploadFile.name,
+      platform,
+    })
+    setProgressPercent(0)
+
+    // Step 2: Upload each chunk
+    for (let i = 0; i < totalChunks; i++) {
+      const start = i * CHUNK_SIZE
+      const end = Math.min(start + CHUNK_SIZE, uploadFile.size)
+      const blob = uploadFile.slice(start, end)
+
+      const formData = new FormData()
+      formData.append('file', blob, `chunk_${i}`)
+
+      await api.post(`/api/upload/${upload_id}/chunk?chunk_index=${i}`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+        timeout: 120000,
+      })
+
+      const completed = i + 1
+      setChunkState(prev => prev ? { ...prev, completedChunks: completed } : null)
+      setProgressPercent(Math.round((completed / totalChunks) * 100))
+    }
+
+    // Step 3: Complete
+    setMessage('🔄 Reassembling file...')
+    const completeRes = await api.post(`/api/upload/${upload_id}/complete?platform=${platform}`)
+
+    setMessage(`✅ Upload successful! Video ID: ${completeRes.data.id}. Status: ${completeRes.data.status}`)
+    setFile(null)
+    setChunkState(null)
+    setProgressPercent(100)
+  }
+
   const handleUpload = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!file) return
@@ -38,17 +104,27 @@ export default function Upload() {
     setUploading(true)
     setMessage('')
 
-    const formData = new FormData()
-    formData.append('file', file)
-    formData.append('platform', selectedPlatform)
-
     try {
-      const res = await api.post('/api/upload', formData)
-      setMessage(`✅ Upload successful! Video ID: ${res.data.id}. Status: ${res.data.status}`)
-      setFile(null)
+      // For small files, use direct upload
+      if (file.size < CHUNKED_THRESHOLD) {
+        const formData = new FormData()
+        formData.append('file', file)
+        formData.append('platform', selectedPlatform)
+
+        const res = await api.post('/api/upload', formData, {
+          timeout: 300000,
+        })
+        setMessage(`✅ Upload successful! Video ID: ${res.data.id}. Status: ${res.data.status}`)
+        setFile(null)
+      } else {
+        // For large files, use chunked upload
+        await uploadChunked(file, selectedPlatform)
+      }
     } catch (err: any) {
-      const detail = err?.response?.data?.detail || 'Upload failed. Check connection.'
+      const detail = err?.response?.data?.detail || err?.message || 'Upload failed. Check connection.'
       setMessage(`❌ ${detail}`)
+      setChunkState(null)
+      setProgressPercent(0)
     } finally {
       setUploading(false)
     }
@@ -74,6 +150,13 @@ export default function Upload() {
     } finally {
       setImporting(false)
     }
+  }
+
+  const formatSize = (bytes: number): string => {
+    if (bytes < 1024) return `${bytes} B`
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
+    if (bytes < 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+    return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`
   }
 
   return (
@@ -124,6 +207,7 @@ export default function Upload() {
                 type="file"
                 accept="video/mp4,video/quicktime,video/webm,video/x-msvideo"
                 onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+                disabled={uploading}
               />
               {!file && <p className="drop-hint">Click to browse or drop a video file</p>}
             </div>
@@ -132,12 +216,34 @@ export default function Upload() {
           {file && (
             <div className="file-info">
               <span>{file.name}</span>
-              <span>{(file.size / (1024 * 1024)).toFixed(1)} MB</span>
+              <span>{formatSize(file.size)}</span>
+            </div>
+          )}
+
+          {file && file.size >= CHUNKED_THRESHOLD && (
+            <div className="chunk-notice">
+              📦 Large file ({formatSize(file.size)}) — will be uploaded in chunks of {formatSize(CHUNK_SIZE)}
+            </div>
+          )}
+
+          {/* Progress bar for chunked uploads */}
+          {chunkState && (
+            <div className="chunk-progress">
+              <div className="progress-bar-container">
+                <div
+                  className="progress-bar-fill"
+                  style={{ width: `${progressPercent}%` }}
+                />
+              </div>
+              <div className="progress-info">
+                <span>Uploading chunks...</span>
+                <span>{chunkState.completedChunks} / {chunkState.totalChunks} chunks ({progressPercent}%)</span>
+              </div>
             </div>
           )}
 
           <button type="submit" disabled={!file || uploading} className="btn btn-primary">
-            {uploading ? 'Uploading...' : 'Upload & Analyze'}
+            {uploading ? 'Uploading...' : file && file.size >= CHUNKED_THRESHOLD ? 'Upload (Chunked)' : 'Upload & Analyze'}
           </button>
 
           {message && <p className="upload-message">{message}</p>}

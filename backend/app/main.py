@@ -1,6 +1,11 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+# ── Config ──
+MAX_UPLOAD_SIZE = 2 * 1024 * 1024 * 1024  # 2GB
+CHUNK_SIZE = 5 * 1024 * 1024  # 5MB per chunk
+CHUNKED_UPLOAD_THRESHOLD = 20 * 1024 * 1024  # 20MB — files above this use chunked upload
+
 from app.routers import upload, clips, stats, platforms, processing, auth, subscription
 
 app = FastAPI(

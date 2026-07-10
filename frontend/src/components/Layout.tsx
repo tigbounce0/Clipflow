@@ -19,8 +19,7 @@ export default function Layout() {
       <header className="header">
         <div className="container header-inner">
           <Link to="/" className="logo">
-            <span className="logo-icon">✦</span>
-            <span className="logo-text">Cliplynne</span>
+            <img src="/cliplynne-logo-header.svg" alt="Cliplynne" className="logo-img" />
           </Link>
           <nav className="nav">
             {navItems.map((item) => (
